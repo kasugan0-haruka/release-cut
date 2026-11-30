@@ -60,7 +60,8 @@ describe('full manifest and distribution', () => {
         m = manifest(staged);
       expect(m.app.id).toBe(variant === 'market' ? market : judge);
       expect(m.app.licensing).toEqual(variant === 'market' ? { enabled: true } : undefined);
-      expect(m.modules['graph:connector'][0].documentationLink).toBe(docUrl);
+      expect(m.modules['graph:connector'][0].documentationLink).toBeUndefined();
+      expect(m.modules['graph:connector'][0].datasource.formConfiguration.instructions[0]).toContain(docUrl);
       expect(JSON.parse(read(path.join(staged, 'src/distribution.json')))).toEqual({
         judgeAppAri: judge,
         marketAppAri: market,
@@ -112,7 +113,10 @@ describe('full manifest and distribution', () => {
     expect(m.app.id).toBe(distribution.judgeAppAri);
     expect(m.app.licensing).toBeUndefined();
     expect(read(path.join(root, 'manifest.yml'))).not.toContain('$' + '{');
-    expect(mods['graph:connector'][0].documentationLink).toBe(distribution.documentationLink);
+    expect(mods['graph:connector'][0].documentationLink).toBeUndefined();
+    expect(mods['graph:connector'][0].datasource.formConfiguration.instructions[0]).toContain(
+      distribution.documentationLink
+    );
     expect(distribution.documentationLink).toBe(
       'https://github.com/kasugan0-haruka/release-cut/blob/main/SECURITY_AND_COMPLIANCE.md'
     );

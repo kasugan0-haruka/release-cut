@@ -108,7 +108,6 @@ modules:
   graph:connector:
     - key: rehearsal-documents
       name: Release Cut Rehearsals
-      documentationLink: https://github.com/kasugan0-haruka/release-cut/blob/main/SECURITY_AND_COMPLIANCE.md
       icons:
         light: https://developer.atlassian.com/platform/forge/images/icons/issue-panel-icon.svg
         dark: https://developer.atlassian.com/platform/forge/images/icons/issue-panel-icon.svg
@@ -121,7 +120,7 @@ modules:
       datasource:
         formConfiguration:
           instructions:
-            - Recorded rehearsals publish workspace-visible documents. Review the connector documentation before enabling.
+            - Recorded rehearsals publish workspace-visible documents. Review https://github.com/kasugan0-haruka/release-cut/blob/main/SECURITY_AND_COMPLIANCE.md before enabling.
           form:
             - key: publication
               type: header

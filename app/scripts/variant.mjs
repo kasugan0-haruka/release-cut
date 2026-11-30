@@ -28,7 +28,10 @@ const manifest = YAML.parse(await fs.readFile(path.join(root, 'manifest.yml'), '
 manifest.app.id = variant === 'judge' ? config.judgeAppAri : config.marketAppAri;
 if (variant === 'market') manifest.app.licensing = { enabled: true };
 else delete manifest.app.licensing;
-manifest.modules['graph:connector'][0].documentationLink = config.documentationLink;
+delete manifest.modules['graph:connector'][0].documentationLink;
+manifest.modules['graph:connector'][0].datasource.formConfiguration.instructions = [
+  `Recorded rehearsals publish workspace-visible documents. Review ${config.documentationLink} before enabling.`,
+];
 
 const buildRoot = path.join(await fs.realpath(root), '.build');
 await fs.mkdir(buildRoot, { recursive: true });
