@@ -1,0 +1,10 @@
+node_modules/
+app/.build/
+app/.forge/
+coverage/
+.tmp/
+.cache/
+*.log
+*.tsbuildinfo
+/PLAN.md
+/LAUNCH_GUIDE.md
