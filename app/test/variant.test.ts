@@ -109,12 +109,12 @@ describe('full manifest and distribution', () => {
     const m = manifest(root),
       mods = m.modules,
       p = JSON.parse(read(path.join(root, 'package.json')));
-    expect(m.app.id).toBe('ari:cloud:ecosystem::app/11111111-1111-4111-8111-111111111111');
+    expect(m.app.id).toBe(distribution.judgeAppAri);
     expect(m.app.licensing).toBeUndefined();
     expect(read(path.join(root, 'manifest.yml'))).not.toContain('$' + '{');
     expect(mods['graph:connector'][0].documentationLink).toBe(distribution.documentationLink);
     expect(distribution.documentationLink).toBe(
-      'https://developer.atlassian.com/platform/forge/manifest-reference/modules/teamwork-graph-connector/'
+      'https://github.com/kasugan0-haruka/release-cut/blob/main/SECURITY_AND_COMPLIANCE.md'
     );
     expect(m.permissions.scopes).not.toHaveProperty('read:jira-user');
     expect(
@@ -164,20 +164,22 @@ describe('full manifest and distribution', () => {
   });
 });
 describe('anti-self-lock licensing', () => {
-  it.each([judge, 'ari:cloud:ecosystem::app/brand-new-registration', distribution.marketAppAri])(
-    'allows unlicensed judge or placeholder %s',
+  const placeholderMarket = 'ari:cloud:ecosystem::app/22222222-2222-4222-8222-222222222222';
+  it.each([judge, 'ari:cloud:ecosystem::app/brand-new-registration', distribution.judgeAppAri])(
+    'allows unlicensed judge or new registration %s',
     (appAri) => {
       expect(() => checkLicense({ appAri })).not.toThrow();
     }
   );
   it('enforces only an explicit license or a configured real market identity, with active taking precedence', () => {
+    expect(() => checkLicense({ appAri: distribution.marketAppAri })).toThrow(/license/);
     expect(() => checkLicense({ appAri: market }, market)).toThrow(/license/);
     expect(() => checkLicense({ appAri: ` ${market.toUpperCase()} ` }, market)).toThrow(/license/);
     expect(() => checkLicense({ appAri: market }, ` ${market.toUpperCase()} `)).toThrow(/license/);
     expect(() =>
       checkLicense(
-        { appAri: distribution.marketAppAri.toUpperCase() },
-        ` ${distribution.marketAppAri.toUpperCase()} `
+        { appAri: placeholderMarket.toUpperCase() },
+        ` ${placeholderMarket.toUpperCase()} `
       )
     ).not.toThrow();
     expect(() => checkLicense({ appAri: judge }, market)).not.toThrow();

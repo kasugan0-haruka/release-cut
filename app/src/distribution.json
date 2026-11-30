@@ -1,5 +1,5 @@
 {
-  "judgeAppAri": "ari:cloud:ecosystem::app/11111111-1111-4111-8111-111111111111",
-  "marketAppAri": "ari:cloud:ecosystem::app/22222222-2222-4222-8222-222222222222",
-  "documentationLink": "https://developer.atlassian.com/platform/forge/manifest-reference/modules/teamwork-graph-connector/"
+  "judgeAppAri": "ari:cloud:ecosystem::app/88e782ca-bfb1-42d9-9ad4-bae57a4eb28c",
+  "marketAppAri": "ari:cloud:ecosystem::app/5f61d0c0-fdd4-4416-b48b-a265b99828e9",
+  "documentationLink": "https://github.com/kasugan0-haruka/release-cut/blob/main/SECURITY_AND_COMPLIANCE.md"
 }
